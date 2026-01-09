@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #007bff;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        input,
+        select,
+        textarea,
+        button {
+            margin-top: 5px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .tabs button {
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #f9f9f9;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h1>Login to Your Medical Records</h1>
+            <form id="loginForm">
+                <label for="userId">User ID:</label>
+                <input type="text" id="userId" required>
+                <label for="password">Password:</label>
+                <input type="password" id="password" required>
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="#" onclick="showSection('registerSection')">Register here</a></p>
+        </div>
+
+        <!-- Register Section -->
+        <div id="registerSection" class="hidden">
+            <h1>Register for Medical Records</h1>
+            <form id="registerForm">
+                <label for="regUserId">User ID:</label>
+                <input type="text" id="regUserId" required>
+                <label for="regPassword">Password:</label>
+                <input type="password" id="regPassword" required>
+                <label for="regName">Name:</label>
+                <input type="text" id="regName" required>
+                <label for="regAge">Age:</label>
+                <input type="number" id="regAge" required>
+                <label for="regHeight">Height (cm):</label>
+                <input type="number" id="regHeight" required>
+                <label for="regWeight">Weight (kg):</label>
+                <input type="number" id="regWeight" required>
+                <label for="regBloodGroup">Blood Group:</label>
+                <input type="text" id="regBloodGroup" required>
+                <label for="regGender">Gender:</label>
+                <select id="regGender" required>
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <button type="submit">Register</button>
+            </form>
+            <p>Already have an account? <a href="#" onclick="showSection('loginSection')">Login here</a></p>
+        </div>
+
+        <!-- Home Section -->
+        <div id="homeSection" class="hidden">
+            <h1>Welcome to Your Medical Records</h1>
+            <div id="userDetails"></div>
+            <div class="tabs">
+                <button onclick="showSection('personalSection')">Personal Details</button>
+                <button onclick="showSection('treatmentSection')">Treatment History</button>
+                <button onclick="showSection('medicineSection')">Medicine History</button>
+                <button onclick="showSection('prescriptionSection')">Prescriptions and Reports</button>
+            </div>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <!-- Personal Details Section -->
+        <div id="personalSection" class="hidden">
+            <h1>Personal Details</h1>
+            <form id="personalForm">
+                <label for="pName">Name:</label>
+                <input type="text" id="pName" required>
+                <label for="pAge">Age:</label>
+                <input type="number" id="pAge" required>
+                <label for="pGender">Gender:</label>
+                <select id="pGender" required>
+                    <option value="">Select</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <label for="pHeight">Height (cm):</label>
+                <input type="number" id="pHeight" required>
+                <label for="pWeight">Weight (kg):</label>
+                <input type="number" id="pWeight" required>
+                <label for="pBloodGroup">Blood Group:</label>
+                <input type="text" id="pBloodGroup" required>
+                <label for="pChronic">Chronic Diseases:</label>
+                <textarea id="pChronic"></textarea>
+                <label for="pGenetic">Genetic Diseases:</label>
+                <textarea id="pGenetic"></textarea>
+                <label for="pMedication">Permanent Medication:</label>
+                <textarea id="pMedication"></textarea>
+                <label for="pAllergies">Allergies:</label>
+                <textarea id="pAllergies"></textarea>
+                <button type="submit">Save</button>
+            </form>
+            <button onclick="showSection('homeSection')">Back to Home</button>
+        </div>
+
+        <!-- Treatment History Section -->
+        <div id="treatmentSection" class="hidden">
+            <h1>Treatment History</h1>
+            <form id="treatmentForm">
+                <label for="tDisease">Disease:</label>
+                <input type="text" id="tDisease" required>
+                <label for="tStatus">Status:</label>
+                <select id="tStatus" required>
+                    <option value="Ongoing">Ongoing</option>
+                    <option value="Past">Past</option>
+                </select>
+                <label for="tTimeline">Timeline:</label>
+                <input type="text" id="tTimeline" placeholder="e.g., 2020-2022" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="treatmentList"></ul>
+            <button onclick="showSection('homeSection')">Back to Home</button>
+        </div>
+
+        <!-- Medicine History Section -->
+        <div id="medicineSection" class="hidden">
+            <h1>Medicine History</h1>
+            <form id="medicineForm">
+                <label for="mMedicine">Medicine Name:</label>
+                <input type="text" id="mMedicine" required>
+                <label for="mDuration">Duration:</label>
+                <select id="mDuration" required>
+                    <option value="Short Term">Short Term</option>
+                    <option value="Long Term">Long Term</option>
+                </select>
+                <button type="submit">Add</button>
+            </form>
+            <h2>Allergic Medicines</h2>
+            <form id="allergicForm">
+                <label for="aMedicine">Allergic Medicine:</label>
+                <input type="text" id="aMedicine" required>
+                <button type="submit">Add</button>
+            </form>
+            <ul id="medicineList"></ul>
+            <ul id="allergicList"></ul>
+            <button onclick="showSection('homeSection')">Back to Home</button>
+        </div>
+
+        <!-- Prescriptions and Reports Section -->
+        <div id="prescriptionSection" class="hidden">
+            <h1>Prescriptions and Reports</h1>
+            <form id="uploadForm">
+                <label for="file">Upload File (JPG/PDF):</label>
+                <input type="file" id="file" accept=".jpg,.jpeg,.pdf" required>
+                <button type="submit">Upload</button>
+            </form>
+            <ul id="fileList"></ul>
+            <button onclick="showSection('homeSection')">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Utility functions
+        function showSection(sectionId) {
+            document.querySelectorAll('.container > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        function getCurrentUser() {
+            return localStorage.getItem('currentUser');
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            showSection('loginSection');
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = document.getElementById('userId').value;
+            const password = document.getElementById('password').value;
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            if (users[userId] && users[userId].password === password) {
+                localStorage.setItem('currentUser', userId);
+                loadHome();
+                showSection('homeSection');
+            } else {
+                alert('Invalid credentials');
+            }
+        });
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = document.getElementById('regUserId').value;
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            if (users[userId]) {
+                alert('User ID already exists');
+                return;
+            }
+            users[userId] = {
+                password: document.getElementById('regPassword').value,
+                name: document.getElementById('regName').value,
+                age: document.getElementById('regAge').value,
+                height: document.getElementById('regHeight').value,
+                weight: document.getElementById('regWeight').value,
+                bloodGroup: document.getElementById('regBloodGroup').value,
+                gender: document.getElementById('regGender').value
+            };
+            localStorage.setItem('users', JSON.stringify(users));
+            alert('Registration successful');
+            showSection('loginSection');
+        });
+
+        // Load Home
+        function loadHome() {
+            const userId = getCurrentUser();
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            const user = users[userId];
+            if (user) {
+                document.getElementById('userDetails').innerHTML = `
+                    <p><strong>Name:</strong> ${user.name}</p>
+                    <p><strong>Age:</strong> ${user.age}</p>
+                    <p><strong>Height:</strong> ${user.height} cm</p>
+                    <p><strong>Weight:</strong> ${user.weight} kg</p>
+                    <p><strong>Blood Group:</strong> ${user.bloodGroup}</p>
+                    <p><strong>Gender:</strong> ${user.gender}</p>
+                `;
+            }
+        }
+
+        // Personal Details
+        document.getElementById('personalForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = getCurrentUser();
+            const users = JSON.parse(localStorage.getItem('users')) || {};
+            users[userId] = {
+                ...users[userId],
+                name: document.getElementById('pName').value,
+                age: document.getElementById('pAge').value,
+                gender: document.getElementById('pGender').value,
+                height: document.getElementById('pHeight').value,
+                weight: document.getElementById('pWeight').value,
+                bloodGroup: document.getElementById('pBloodGroup').value,
+                chronicDiseases: document.getElementById('pChronic').value,
+                geneticDiseases: document.getElementById('pGenetic').value,
+                permanentMedication: document.getElementById('pMedication').value,
+                allergies: document.getElementById('pAllergies').value
+            };
+            localStorage.setItem('users', JSON.stringify(users));
+            loadHome();
+            alert('Saved');
+        });
+
+        // Treatment History
+        document.getElementById('treatmentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = getCurrentUser();
+            const treatments = JSON.parse(localStorage.getItem(`${userId}_treatments`)) || [];
+            treatments.push({
+                disease: document.getElementById('tDisease').value,
+                status: document.getElementById('tStatus').value,
+                timeline: document.getElementById('tTimeline').value
+            });
+            localStorage.setItem(`${userId}_treatments`, JSON.stringify(treatments));
+            loadTreatments();
+        });
+
+        function loadTreatments() {
+            const userId = getCurrentUser();
+            const treatments = JSON.parse(localStorage.getItem(`${userId}_treatments`)) || [];
+            const list = document.getElementById('treatmentList');
+            list.innerHTML = '';
+            treatments.forEach(t => {
+                const li = document.createElement('li');
+                li.textContent = `${t.disease} (${t.status}) - ${t.timeline}`;
+                list.appendChild(li);
+            });
+        }
+
+        // Medicine History
+        document.getElementById('medicineForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = getCurrentUser();
+            const medicines = JSON.parse(localStorage.getItem(`${userId}_medicines`)) || [];
+            medicines.push({
+                medicine: document.getElementById('mMedicine').value,
+                duration: document.getElementById('mDuration').value
+            });
+            localStorage.setItem(`${userId}_medicines`, JSON.stringify(medicines));
+            loadMedicines();
+        });
+
+        document.getElementById('allergicForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = getCurrentUser();
+            const allergics = JSON.parse(localStorage.getItem(`${userId}_allergics`)) || [];
+            allergics.push(document.getElementById('aMedicine').value);
+            localStorage.setItem(`${userId}_allergics`, JSON.stringify(allergics));
+            loadMedicines();
+        });
+
+        function loadMedicines() {
+            const userId = getCurrentUser();
+            const medicines = JSON.parse(localStorage.getItem(`${userId}_medicines`)) || [];
+            const allergics = JSON.parse(localStorage.getItem(`${userId}_allergics`)) || [];
+            const mList = document.getElementById('medicineList');
+            const aList = document.getElementById('allergicList');
+            mList.innerHTML = '';
+            aList.innerHTML = '';
+            medicines.forEach(m => {
+                const li = document.createElement('li');
+                li.textContent = `${m.medicine} (${m.duration})`;
+                mList.appendChild(li);
+            });
+            allergics.forEach(a => {
+                const li = document.createElement('li');
+                li.textContent = a;
+                aList.appendChild(li);
+            });
+        }
+
+        // Prescriptions and Reports
+        document.getElementById('uploadForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const userId = getCurrentUser();
+            const files = JSON.parse(localStorage.getItem(`${userId}_files`)) || [];
+            const fileInput = document.getElementById('file');
+            if (fileInput.files.length > 0) {
+                files.push(fileInput.files[0].name); // Simulate upload by storing filename
+                localStorage.setItem(`${userId}_files`, JSON.stringify(files));
+                loadFiles();
+                alert('Uploaded');
+            }
+        });
+
+        function loadFiles() {
+            const userId = getCurrentUser();
+            const files = JSON.parse(localStorage.getItem(`${userId}_files`)) || [];
+            const list = document.getElementById('fileList');
+            list.innerHTML = '';
+            files.forEach(f => {
+                const li = document.createElement('li');
+                li.textContent = f;
+                list.appendChild(li);
+            });
+        }
+
+        // Load data on page load if logged in
+        if (getCurrentUser()) {
+            loadHome();
+            showSection('homeSection');
+        }
+    </script>
+</body>
+
+</html>
